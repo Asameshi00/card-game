@@ -201,7 +201,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u30DE\u30AD\u30CE\n"
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 4c62a4b1333565849beb7fed4babd80c, type: 2}
   m_sharedMaterial: {fileID: 4868265207810041764, guid: 4c62a4b1333565849beb7fed4babd80c, type: 2}
@@ -358,6 +358,10 @@ GameObject:
   - component: {fileID: 5092759828852962762}
   - component: {fileID: 8861831791311381923}
   - component: {fileID: 4797208290029154488}
+  - component: {fileID: -6555004120157135470}
+  - component: {fileID: -8475279149420081994}
+  - component: {fileID: 1138764383584227116}
+  - component: {fileID: 1207024705213670488}
   m_Layer: 5
   m_Name: Card
   m_TagString: Untagged
@@ -378,11 +382,11 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9203557503442509686}
-  - {fileID: 2912322600754874294}
-  - {fileID: 737320490588891191}
-  - {fileID: 3077478465587292174}
   - {fileID: 8580647423016880776}
   - {fileID: 6187351958805416291}
+  - {fileID: 737320490588891191}
+  - {fileID: 3077478465587292174}
+  - {fileID: 2912322600754874294}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -428,6 +432,60 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &-6555004120157135470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7353860602220618393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acdc4f75798520b468f277818ded89a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGame.Controller.CardController
+--- !u!114 &-8475279149420081994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7353860602220618393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f33772121fc94f1cb046a426057f6b29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGame.View.CardView
+  nameText: {fileID: 5996930382682287629}
+  hpText: {fileID: 5783725689830527397}
+  atkText: {fileID: 7177387693054100224}
+  costText: {fileID: 3897292905641363243}
+  iconImage: {fileID: 3479666799639300236}
+--- !u!114 &1138764383584227116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7353860602220618393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3640dcce781045178d00d75d8cf2684e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InGame.Controller.CardMovement
+  defaultParent: {fileID: 0}
+--- !u!225 &1207024705213670488
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7353860602220618393}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &7517792578054381604
 GameObject:
   m_ObjectHideFlags: 0

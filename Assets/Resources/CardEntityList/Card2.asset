@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 899bbc51f8a33aa4fa3963e8019180b0, type: 3}
+  m_Name: Card2
+  m_EditorClassIdentifier: Assembly-CSharp::InGame.Model.CardEntity
+  name: "\u30A6\u30EB\u30D5"
+  hp: 0
+  atk: 0
+  cost: 0
+  icon: {fileID: -899802466049307824, guid: 917845177d0a37a469ebf4cc6cda4fa5, type: 3}

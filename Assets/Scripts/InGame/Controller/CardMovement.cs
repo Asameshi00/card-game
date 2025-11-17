@@ -1,0 +1,30 @@
+﻿using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
+
+namespace InGame.Controller
+{
+    public class CardMovement : MonoBehaviour, IDragHandler, IBeginDragHandler, IEndDragHandler
+    {
+        public Transform defaultParent;
+        
+        public void OnBeginDrag(PointerEventData eventData)
+        {
+            defaultParent = transform.parent;
+            transform.SetParent(defaultParent.parent, false);
+            GetComponent<CanvasGroup>().blocksRaycasts = false;
+        }
+
+        public void OnDrag(PointerEventData eventData)
+        {
+            transform.position = eventData.position;
+        }
+        
+        public void OnEndDrag(PointerEventData eventData)
+        {
+            transform.SetParent(defaultParent, false);
+            GetComponent<CanvasGroup>().blocksRaycasts = true;
+        }
+    }
+}
