@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 899bbc51f8a33aa4fa3963e8019180b0, type: 3}
   m_Name: Card1
   m_EditorClassIdentifier: Assembly-CSharp::InGame.Model.CardEntity
-  cardName: "\u5973\u90CE\u8718\u86DB"
+  name: "\u30B8\u30E7\u30ED\u30A6\u30B0\u30E2"
   hp: 0
   atk: 0
   cost: 0
