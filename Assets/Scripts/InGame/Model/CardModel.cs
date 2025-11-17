@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using InGame.Controller;
+using UnityEngine;
 
 namespace InGame.Model
 {
@@ -12,6 +13,7 @@ namespace InGame.Model
         public int Atk;
         public int Cost;
         public Sprite Icon;
+        public bool isAlive = true;
         
         public CardModel(int cardID)
         {
@@ -21,6 +23,21 @@ namespace InGame.Model
             Atk = cardEntity.atk;
             Cost = cardEntity.cost;
             Icon = cardEntity.icon;
+        }
+        
+        private void Damage(int damage)
+        {
+            Hp -= damage;
+            if (Hp <= 0)
+            {
+                Hp = 0;
+                isAlive = false;
+            }
+        }
+        
+        public void Attack(CardController card)
+        {
+            card.CardModel.Damage(Atk);
         }
     }
 }

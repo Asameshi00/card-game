@@ -12,6 +12,7 @@ namespace InGame.View
         [SerializeField] private TextMeshProUGUI atkText;
         [SerializeField] private TextMeshProUGUI costText;
         [SerializeField] private Image iconImage;
+        [SerializeField] private GameObject selectablePanel;
 
         public void Show(CardModel cardModel)
         {
@@ -20,6 +21,17 @@ namespace InGame.View
             atkText.text = cardModel.Atk.ToString();
             costText.text = cardModel.Cost.ToString();
             iconImage.sprite = cardModel.Icon;
+        }
+        
+        public void Refresh(CardModel cardModel)
+        {
+            hpText.text = cardModel.Hp.ToString();
+            atkText.text = cardModel.Atk.ToString();
+        }
+        
+        public void SetActiveSelectablePanel(bool isActive)
+        {
+            selectablePanel.SetActive(isActive);
         }
     }
 }

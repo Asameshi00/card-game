@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Card2
   m_EditorClassIdentifier: Assembly-CSharp::InGame.Model.CardEntity
   name: "\u30A6\u30EB\u30D5"
-  hp: 0
-  atk: 0
-  cost: 0
+  hp: 3
+  atk: 1
+  cost: 1
   icon: {fileID: -899802466049307824, guid: 917845177d0a37a469ebf4cc6cda4fa5, type: 3}

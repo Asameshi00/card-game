@@ -229,7 +229,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InGame.Manager.GameManager
   cardPrefab: {fileID: -6555004120157135470, guid: 9aa85bdd6d12c9449a13f914a3b7670b, type: 3}
   playerHandTransform: {fileID: 682549523}
+  playerFieldTransform: {fileID: 1958196467}
   enemyHandTransform: {fileID: 898536087}
+  enemyFieldTransform: {fileID: 1731850227}
 --- !u!4 &433973651
 Transform:
   m_ObjectHideFlags: 0

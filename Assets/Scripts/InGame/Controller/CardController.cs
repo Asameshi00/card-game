@@ -9,18 +9,38 @@ namespace InGame.Controller
     /// </summary>
     public class CardController : MonoBehaviour
     {
-        private CardModel _cardModel;
+        public CardModel CardModel;
         private CardView _cardView;
+        public CardMovement cardMovement;
         
         private void Awake()
         {
             _cardView = GetComponent<CardView>();
+            cardMovement = GetComponent<CardMovement>();
         }
 
         public void Init(int cardID)
         {
-            _cardModel = new CardModel(cardID); 
-            _cardView.Show(_cardModel);
+            CardModel = new CardModel(cardID); 
+            _cardView.Show(CardModel);
+        }
+        
+        public void Attack(CardController targetCard)
+        {
+            CardModel.Attack(targetCard);
+            _cardView.SetActiveSelectablePanel(false);
+        }
+        
+        public void CheckAlive()
+        {
+            if (CardModel.isAlive)
+            {
+                _cardView.Refresh(CardModel);
+            }
+            else
+            {
+                Destroy(this.gameObject);
+            }
         }
     }
 }
