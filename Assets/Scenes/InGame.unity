@@ -227,6 +227,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02775fd70e5ca6f489b3a15cf3b18b11, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InGame.Manager.GameManager
+  cardPrefab: {fileID: -6555004120157135470, guid: 9aa85bdd6d12c9449a13f914a3b7670b, type: 3}
+  playerHandTransform: {fileID: 682549523}
+  enemyHandTransform: {fileID: 898536087}
 --- !u!4 &433973651
 Transform:
   m_ObjectHideFlags: 0
@@ -1740,7 +1743,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1915520352}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 433973650}
+        m_TargetAssemblyTypeName: InGame.Manager.GameManager, Assembly-CSharp
+        m_MethodName: ChangeTurn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1915520352
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2166,52 +2181,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2021823866}
   m_CullTransparentMesh: 1
---- !u!1 &2115802954
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2115802955}
-  - component: {fileID: 2115802956}
-  m_Layer: 0
-  m_Name: CardManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2115802955
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2115802954}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2115802956
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2115802954}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9882d243e9b8664d90752710a8efa7d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::InGame.Manager.CreateCardManager
-  cardPrefab: {fileID: -6555004120157135470, guid: 9aa85bdd6d12c9449a13f914a3b7670b, type: 3}
-  playerHandTransform: {fileID: 682549523}
 --- !u!1 &2140914900
 GameObject:
   m_ObjectHideFlags: 0
@@ -2294,5 +2263,4 @@ SceneRoots:
   - {fileID: 1046226991}
   - {fileID: 475767150}
   - {fileID: 392643057}
-  - {fileID: 2115802955}
   - {fileID: 433973651}
