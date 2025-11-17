@@ -1,10 +1,11 @@
+using InGame.Controller;
 using UnityEngine;
 
 namespace InGame.Manager
 {
     public class CreateCardManager : MonoBehaviour
     {
-        [SerializeField] private GameObject cardPrefab;
+        [SerializeField] private CardController cardPrefab;
         [SerializeField] private Transform playerHandTransform;
 
         private void Start()
@@ -18,7 +19,8 @@ namespace InGame.Manager
         /// <param name="hand"></param>
         private void CreateCard(Transform hand)
         {
-            Instantiate(cardPrefab, hand);
+            var card = Instantiate(cardPrefab, hand, false);
+            card.Init(1);
         }
     }
 }
