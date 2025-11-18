@@ -15,8 +15,17 @@ namespace InGame.Controller
             CardController attacker = eventData.pointerDrag.GetComponent<CardController>();
             // defenderカードを選択
             CardController defender = GetComponent<CardController>();
-            // attackerとdefenderで攻撃処理
-            GameManager.instance.CardsBattle(attacker, defender);
+
+            if (attacker == null || defender == null)
+            {
+                return;
+            }
+
+            if (attacker.CardModel.canAttack)
+            {
+                // attackerとdefenderで攻撃処理
+                GameManager.instance.CardsBattle(attacker, defender);
+            }
         }
     }
 }

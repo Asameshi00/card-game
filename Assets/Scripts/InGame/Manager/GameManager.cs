@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using InGame.Controller;
 using UnityEngine;
 
@@ -12,6 +14,9 @@ namespace InGame.Manager
                                            enemyFieldTransform;
         
         private bool _isPlayerTurn;
+        
+        List<int> playerDeck = new List<int>() {1, 1, 2, 2};
+        List<int> enemyDeck = new List<int>() {2, 1, 2, 1};
         
         /// <summary>
         /// シングルトン
@@ -49,8 +54,8 @@ namespace InGame.Manager
         {
             for (var i = 0; i < 3; i++)
             {
-                CreateCard(playerHandTransform);
-                CreateCard(enemyHandTransform);
+                GiveCardToHand(playerDeck, playerHandTransform);
+                GiveCardToHand(enemyDeck, enemyHandTransform);
             }
         }
         
@@ -77,11 +82,11 @@ namespace InGame.Manager
             _isPlayerTurn = !_isPlayerTurn;
             if (_isPlayerTurn)
             {
-                CreateCard(playerHandTransform);
+                GiveCardToHand(playerDeck, playerHandTransform);
             }
             else
             {
-                CreateCard(enemyHandTransform);
+                GiveCardToHand(enemyDeck, enemyHandTransform);
             }
             CheckTurn();
         }
@@ -92,6 +97,13 @@ namespace InGame.Manager
         private void PlayerTurn()
         {
             Debug.Log("Player turn");
+            // フィールドのカードを攻撃可能にする
+            CardController[] playerFieldCardList = playerFieldTransform.GetComponentsInChildren<CardController>();
+            foreach (var card in playerFieldCardList)
+            {
+                // 攻撃可能にする
+                card.SetCanAttack(true);
+            }
         }
         
         /// <summary>
@@ -100,6 +112,7 @@ namespace InGame.Manager
         private void EnemyTurn()
         {
             Debug.Log("Enemy turn");
+            
             /* 場にカードを出す */
             // 手札のカードリストを取得
             CardController[] handCardList = enemyHandTransform.GetComponentsInChildren<CardController>();
@@ -110,14 +123,20 @@ namespace InGame.Manager
             
             /* 攻撃　*/
             // フィールドのカードリストを取得
-            // attackerカードを選択
             CardController[] enemyFieldCardList = enemyFieldTransform.GetComponentsInChildren<CardController>();
-            CardController attacker = enemyFieldCardList[0];
-            // defenderカードを選択
             CardController[] playerFieldCardList = playerFieldTransform.GetComponentsInChildren<CardController>();
-            CardController defender = playerFieldCardList[0];
-            // attackerとdefenderで攻撃処理
-            CardsBattle(attacker, defender);
+            // 攻撃可能カードを取得
+            CardController[] enemyCanAttackCardList = Array.FindAll(enemyFieldCardList, c => c.CardModel.canAttack);
+            
+            if (enemyCanAttackCardList.Length > 0 && playerFieldCardList.Length > 0)
+            {
+                // attackerカードを選択
+                CardController attacker = enemyFieldCardList[0];
+                // defenderカードを選択
+                CardController defender = playerFieldCardList[0];
+                // attackerとdefenderで攻撃処理
+                CardsBattle(attacker, defender);
+            }
             
             ChangeTurn();
         }
@@ -130,12 +149,19 @@ namespace InGame.Manager
             attacker.CheckAlive();
             defender.CheckAlive();
         }
+
+        private void GiveCardToHand(List<int> deck, Transform hand)
+        {
+            var cardID = deck[0];
+            deck.RemoveAt(0);
+            CreateCard(cardID, hand);
+        }
         
         /// <summary>
         /// カードの生成
         /// </summary>
         /// <param name="hand"></param>
-        private void CreateCard(Transform hand)
+        private void CreateCard(int cardID, Transform hand)
         {
             var card = Instantiate(cardPrefab, hand, false);
             card.Init(1);

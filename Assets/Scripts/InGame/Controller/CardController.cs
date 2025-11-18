@@ -28,7 +28,13 @@ namespace InGame.Controller
         public void Attack(CardController targetCard)
         {
             CardModel.Attack(targetCard);
-            _cardView.SetActiveSelectablePanel(false);
+            SetCanAttack(false);
+        }
+        
+        public void SetCanAttack(bool canAttack)
+        {
+            _cardView.SetActiveSelectablePanel(canAttack);
+            CardModel.canAttack = canAttack;
         }
         
         public void CheckAlive()

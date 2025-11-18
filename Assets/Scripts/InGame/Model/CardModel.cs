@@ -14,6 +14,7 @@ namespace InGame.Model
         public int Cost;
         public Sprite Icon;
         public bool isAlive = true;
+        public bool canAttack;
         
         public CardModel(int cardID)
         {
